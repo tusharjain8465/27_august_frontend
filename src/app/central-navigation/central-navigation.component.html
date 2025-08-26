@@ -1,0 +1,145 @@
+<div class="dashboard-container">
+  <ng-container *ngIf="hasRole('OWNER') ; else limitedUser">
+    <a class="dashboard-tile" routerLink="/client-management" style="background-color:#e3f2fd;">
+      <i class="fas fa-user-tie"></i>
+      <span>{{ 'SHOP_MANAGEMENT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/sales-management" style="background-color:#ec88b0; color:white;">
+      <i class="fas fa-cash-register"></i>
+      <span>{{ 'SALES_MANAGEMENT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/view-sales" style="background-color:rgb(230, 184, 101); color:white;">
+      <i class="fas fa-receipt"></i>
+      <span>{{ 'VIEW_UPDATE_SALES' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <a class="dashboard-tile" routerLink="/send-pdf" style="background-color:#94e1ff; color:white;">
+      <i class="fas fa-file-invoice"></i>
+      <span>{{ 'SEND_PDF' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <!-- View History -->
+    <a class="dashboard-tile" routerLink="/view-history" style="background-color:#a6d6df; position: relative;">
+
+      <!-- Badge for history -->
+      <span class="badge" *ngIf="historyCount > 0">{{ historyCount }}</span>
+
+      <i class="fas fa-book-open"></i>
+      <span>{{ 'VIEW_HISTORY' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <!-- Deposit -->
+    <a class="dashboard-tile" routerLink="/deposit" style="background-color:#e8f5e9; position: relative;">
+
+      <!-- Badge for deposit -->
+      <span class="badge" *ngIf="depositCount > 0">{{ depositCount }}</span>
+
+      <i class="fas fa-piggy-bank"></i>
+      <span>{{ 'DEPOSIT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <a class="dashboard-tile" routerLink="/profit" style="background-color:#e5e9c1;">
+      <i class="fas fa-hand-holding-usd"></i>
+      <span>{{ 'PROFIT_DEPOSIT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/sales-dashboard" style="background-color:rgb(115, 243, 115); color:white;">
+      <i class="fas fa-chart-pie"></i>
+      <span>{{ 'SALES_DASHBOARD' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <!-- Trash -->
+    <a *ngIf="hasFeature('TRASH')" class="dashboard-tile" routerLink="/trash"
+      style="background-color:rgb(126, 126, 126); color:white; position: relative;">
+
+      <!-- Badge -->
+      <span class="badge" *ngIf="trashCount > 0">{{ trashCount }}</span>
+
+      <i class="fas fa-trash-alt"></i>
+      <span>{{ 'TRASH' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/supplier" style="background-color:#e0f7fa;">
+      <i class="fas fa-people-carry"></i>
+      <span>{{ 'SUPPLIER' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/existing-order" style="background-color:#d7eebd;">
+      <i class="fas fa-file-alt"></i>
+      <span>{{ 'ORDER_BOOK' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/invoice" style="background-color:#dacfeb;">
+      <i class="fas fa-file-alt"></i>
+      <span>{{ 'INVOICE'| translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/staff-management" style="background-color:rgb(71, 163, 206); color:white;">
+      <i class="fas fa-users-cog"></i>
+      <span>{{ 'STAFF MANAGEMENT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+
+  </ng-container>
+
+  <!-- Limited User -->
+  <ng-template #limitedUser>
+
+    <a class="dashboard-tile" routerLink="/sales-management" style="background-color:#ec88b0; color:white;">
+      <i class="fas fa-cash-register"></i>
+      <span>{{ 'SALES_MANAGEMENT' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <!-- View History -->
+    <a class="dashboard-tile" routerLink="/view-history" style="background-color:#a6d6df; position: relative;">
+
+      <!-- Badge for history -->
+      <span class="badge" *ngIf="historyCount > 0">{{ historyCount }}</span>
+
+      <i class="fas fa-book-open"></i>
+      <span>{{ 'VIEW_HISTORY' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <a class="dashboard-tile" routerLink="/existing-order" style="background-color:#d7eebd;">
+      <i class="fas fa-file-alt"></i>
+      <span>{{ 'ORDER_BOOK' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+
+    <a class="dashboard-tile" routerLink="/send-pdf" style="background-color:#94e1ff; color:white;">
+      <i class="fas fa-file-invoice"></i>
+      <span>{{ 'SEND_PDF' | translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+
+    <a class="dashboard-tile" routerLink="/invoice" style="background-color:#dacfeb;">
+      <i class="fas fa-file-alt"></i>
+      <span>{{ 'INVOICE'| translate }}</span>
+      <i class="fas fa-chevron-right arrow"></i>
+    </a>
+  </ng-template>
+</div>

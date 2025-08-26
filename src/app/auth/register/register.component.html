@@ -1,0 +1,71 @@
+<div class="register-container">
+  <h2 class="form-title">Create Your Account</h2>
+  <p class="form-subtitle">Join Sales Manager to get started</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" id="registerForm">
+
+    <!-- Staff option -->
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isStaff" />
+        Add as Staff under an existing Owner
+      </label>
+    </div>
+
+    <!-- Staff fields -->
+    <div *ngIf="registerForm.get('isStaff')?.value">
+      <div class="form-group">
+        <input formControlName="shopOwnerUsername" placeholder="Owner Username" class="form-input" />
+        <div *ngIf="registerForm.get('shopOwnerUsername')?.touched && registerForm.get('shopOwnerUsername')?.invalid"
+             class="error-msg">Owner Username is required</div>
+      </div>
+      <div class="form-group">
+        <input type="password" formControlName="ownerPassword" placeholder="Owner Password" class="form-input" />
+        <div *ngIf="registerForm.get('ownerPassword')?.touched && registerForm.get('ownerPassword')?.invalid"
+             class="error-msg">Owner Password is required</div>
+      </div>
+    </div>
+
+    <!-- Username -->
+    <div class="form-group">
+      <input formControlName="username" placeholder="Username" class="form-input" />
+      <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid"
+           class="error-msg">Valid username is required</div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <input formControlName="mail" placeholder="Email" class="form-input" />
+      <div *ngIf="registerForm.get('mail')?.touched && registerForm.get('mail')?.invalid"
+           class="error-msg">Enter valid email address</div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <input type="password" formControlName="password" placeholder="Password"
+             (input)="onPasswordInput()" class="form-input" />
+    </div>
+
+    <!-- Password Strength -->
+    <div class="password-strength">
+      <div class="strength-bar" [style.width.%]="passwordStrength" [style.background]="passwordStrengthColor"></div>
+    </div>
+    <p class="strength-label">{{ passwordStrengthLabel }}</p>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" class="form-input" />
+      <div *ngIf="registerForm.errors?.mismatch && registerForm.get('confirmPassword')?.touched"
+           class="error-msg">Passwords do not match</div>
+    </div>
+
+    <!-- Success & Error -->
+    <div class="success-msg" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="submitting" class="submit-btn">
+      {{ submitting ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+</div>

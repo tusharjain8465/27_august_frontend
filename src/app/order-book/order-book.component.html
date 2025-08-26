@@ -1,0 +1,61 @@
+<div class="order-book-container">
+  <h2>📖 {{ 'ORDER_BOOK' | translate }}</h2>
+
+  <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+    <!-- Date -->
+    <div class="form-group">
+      <label for="date">{{ 'DATE_TIME' | translate }} (IST):</label>
+      <input id="date" type="datetime-local" formControlName="date" />
+      <small *ngIf="orderForm.controls.date.touched && orderForm.controls.date.invalid">
+        {{ 'DATE_REQUIRED' | translate }}
+      </small>
+    </div>
+
+    <!-- Client Dropdown -->
+    <div class="filter-group">
+      <label for="clientSelect">{{ 'SHOP' | translate }}</label>
+      <select id="clientSelect" formControlName="clientId" class="form-control">
+        <option [ngValue]="null">{{ 'SELECT_SHOP' | translate }}</option>
+        <!-- keep exact id from API; no Number() coercion -->
+        <option *ngFor="let c of clients" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
+    </div>
+
+    <!-- Supplier Dropdown -->
+    <div class="filter-group">
+      <label for="supplier">{{ 'SUPPLIER' | translate }}</label>
+      <select id="supplier" formControlName="supplier" class="form-control"
+        [disabled]="!orderForm.value.clientId || suppliers.length === 0">
+        <option [ngValue]="null">{{ 'SELECT_SUPPLIER' | translate }}</option>
+        <option *ngFor="let supplier of suppliers" [ngValue]="supplier.name">
+          {{ supplier.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Notes -->
+    <div class="form-group">
+      <label for="notes">{{ 'NOTES' | translate }}:</label>
+      <textarea id="notes" formControlName="notes" placeholder="{{ 'ENTER_ORDER_NOTES' | translate }}"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="orderForm.invalid || submitting">
+      {{ submitting ? ('SUBMITTING' | translate) : ('SUBMIT' | translate) }}
+    </button>
+
+    <!-- After Submit -->
+    <div *ngIf="submitted" class="after-submit">
+      <button type="button" (click)="editOrder()">{{ 'EDIT' | translate }}</button>
+      <button type="button" (click)="generatePdf()">{{ 'DOWNLOAD_PDF' | translate }}</button>
+    </div>
+
+    <button type="button" (click)="resetForm()">
+      {{ 'RESET' | translate }}
+    </button>
+
+
+    <!-- Success message -->
+    <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+  </form>
+</div>

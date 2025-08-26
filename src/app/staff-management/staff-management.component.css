@@ -1,0 +1,169 @@
+.staff-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.staff-container h2 {
+  text-align: center;
+  color: #1976d2;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.staff-container h3 {
+  margin-top: 30px;
+  color: #1565c0;
+  font-size: 1.2rem;
+}
+
+/* ===== Form Styling ===== */
+.staff-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 25px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #90caf9;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 4px rgba(25, 118, 210, 0.3);
+}
+
+.error {
+  font-size: 12px;
+  color: #d32f2f;
+  margin-top: 4px;
+}
+
+button[type="submit"] {
+  grid-column: span 2;
+  padding: 12px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #1565c0;
+}
+
+button[type="submit"]:disabled {
+  background-color: #90caf9;
+  cursor: not-allowed;
+}
+
+/* ===== Table Styling ===== */
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.staff-table th,
+.staff-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.staff-table th {
+  background-color: #1976d2;
+  color: #fff;
+  font-weight: 600;
+}
+
+.staff-table tr:hover {
+  background-color: #f5f9ff;
+}
+
+.remove-btn {
+  padding: 6px 12px;
+  background: #e53935;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 13px;
+}
+
+.remove-btn:hover {
+  background: #c62828;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .staff-form {
+    grid-template-columns: 1fr; /* stack inputs */
+  }
+
+  button[type="submit"] {
+    grid-column: span 1; /* full width */
+  }
+
+  .staff-table th,
+  .staff-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .staff-container {
+    padding: 15px;
+    margin: 15px;
+  }
+
+  .staff-container h2 {
+    font-size: 1.3rem;
+  }
+
+  .staff-container h3 {
+    font-size: 1rem;
+  }
+
+  /* Make table scrollable horizontally */
+  .staff-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+  }
+
+  .staff-table table {
+    width: 600px; /* min width for scrolling */
+  }
+}

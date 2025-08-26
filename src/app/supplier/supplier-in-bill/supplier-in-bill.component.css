@@ -1,0 +1,191 @@
+/* ---------------- In-Bill Container ---------------- */
+.in-bill-container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(25, 118, 210, 0.12);
+  color: #1a237e;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ---------------- Heading ---------------- */
+.in-bill-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0d47a1;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+/* ---------------- Form Group ---------------- */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1a237e;
+}
+
+/* ---------------- Inputs & Dropdowns ---------------- */
+input, select {
+  padding: 10px 12px;
+  border: 1px solid #90caf9;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: #f9fbff;
+  color: #1a237e;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  width: 100%;
+  box-sizing: border-box;
+  appearance: none;
+}
+
+/* dropdown caret styling */
+select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%231976d2' height='20' viewBox='0 0 24 24' width='20'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 35px;
+}
+
+input:focus,
+select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 8px rgba(25, 118, 210, 0.3);
+  outline: none;
+}
+
+/* ---------------- Error / Small Text ---------------- */
+small {
+  color: #d32f2f;
+  font-size: 0.8rem;
+}
+
+/* ---------------- Button ---------------- */
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1565c0, #0c398d);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.25);
+}
+
+button:disabled {
+  background: #b0bec5;
+  cursor: not-allowed;
+}
+
+/* ---------------- Preview Container ---------------- */
+.preview-container {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f5faff;
+  border: 1px dashed #90caf9;
+  border-radius: 10px;
+  color: #1a237e;
+  font-size: 0.9rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.preview-container h4 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+.preview-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.preview-container li {
+  padding: 5px 0;
+  border-bottom: 1px solid #e3f2fd;
+  font-size: 0.85rem;
+}
+
+.preview-container li:last-child {
+  border-bottom: none;
+}
+
+/* ---------------- Success Message ---------------- */
+.success {
+  color: #2e7d32;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .in-bill-container {
+    padding: 20px;
+    margin: 15px;
+  }
+
+  .in-bill-container h2 {
+    font-size: 1.25rem;
+  }
+
+  input, select {
+    font-size: 0.9rem;
+    padding: 9px 10px;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .in-bill-container {
+    padding: 16px;
+    margin: 10px;
+  }
+
+  .in-bill-container h2 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
+  input, select {
+    font-size: 0.85rem;
+    padding: 8px 9px;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .preview-container {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+}

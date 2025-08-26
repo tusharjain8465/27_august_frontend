@@ -1,0 +1,147 @@
+.order-book-container {
+  max-width: 600px;
+  margin: 10px auto;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+
+  /* Better alignment for small screens */
+  width: 95%;
+}
+
+/* Headings */
+.order-book-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1976d2;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #0d47a1;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #90caf9;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  background: #e3f2fd;
+  color: #0d47a1;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.4);
+  outline: none;
+}
+
+/* Validation */
+small {
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Buttons */
+button {
+  background: #1976d2;
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #1565c0;
+  transform: translateY(-1px) scale(1.02);
+}
+
+button:disabled {
+  background: #90caf9;
+  cursor: not-allowed;
+}
+
+/* After submit */
+.after-submit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.after-submit button {
+  background: #1976d2;
+}
+
+.after-submit button:hover:not(:disabled) {
+  background: #1565c0;
+}
+
+/* Success */
+.success {
+  color: #1976d2;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Responsive */
+@media (min-width: 480px) {
+  .order-book-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .order-book-container {
+    width: 80%;
+    padding: 24px;
+  }
+
+  button {
+    width: auto;
+    padding: 10px 20px;
+  }
+
+  .after-submit {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .after-submit button {
+    width: auto;
+    min-width: 120px;
+  }
+}

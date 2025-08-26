@@ -1,0 +1,21 @@
+<div class="nav-container" *ngIf="!isLoginPage()">
+  <nav class="top-nav">
+    <!-- Language selector moved here -->
+    <div class="language-selector">
+      <select #langSelect (change)="changeLanguage(langSelect.value)">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="gu">Gujarati</option>
+        <option value="ma">Marathi</option>
+        <option value="pu">Punjabi</option>
+        <option value="ur">Urdu</option>
+      </select>
+    </div>
+
+
+    <a href="#" (click)="logout()">🚪 Logout</a>
+
+  </nav>
+</div>
+
+<router-outlet></router-outlet>

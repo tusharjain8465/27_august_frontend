@@ -1,0 +1,74 @@
+<div class="order-header">
+  <h2>📖 {{ 'EXISTING_ORDERS' | translate }}</h2>
+  <a class="add-btn" routerLink="/order">
+    <i class="fas fa-plus"></i> {{ 'ADD_ORDER' | translate }}
+  </a>
+</div>
+
+<!-- Client Dropdown -->
+<div class="filter-group">
+  <label for="clientSelect">{{ 'SHOP' | translate }}</label>
+  <select id="clientSelect" class="form-control" [ngModel]="selectedClient" (ngModelChange)="onClientChange($event)">
+    <option *ngFor="let c of clients" [ngValue]="c.id">{{ c.name }}</option>
+  </select>
+</div>
+
+<!-- Supplier Dropdown -->
+<div class="filter-group">
+  <label for="supplierSelect">{{ 'SUPPLIER' | translate }}</label>
+  <select id="supplierSelect" class="form-control" [disabled]="!selectedClient || suppliers.length === 0"
+    [ngModel]="selectedSupplier" (ngModelChange)="onSupplierChange($event)">
+    <option [ngValue]="null">{{ 'ALL_SUPPLIERS' | translate }}</option>
+    <option *ngFor="let supplier of suppliers" [ngValue]="supplier.name">
+      {{ supplier.name }}
+    </option>
+  </select>
+</div>
+
+<!-- Orders Table -->
+<div class="table-container" *ngIf="filteredOrders?.length; else noOrders">
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'DATE_TIME' | translate }}</th>
+        <th>{{ 'SUPPLIER' | translate }}</th>
+        <th>{{ 'NOTES' | translate }}</th>
+        <th>{{ 'ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of filteredOrders">
+        <td>{{ order.formattedDate }}</td>
+        <td>{{ order.supplier }}</td>
+        <td>{{ order.notes | truncateWords:7 }}</td>
+        <td>
+          <button class="edit-btn" (click)="openEditModal(order)">{{ 'EDIT' | translate }}</button>
+          <button class="delete-btn" (click)="deleteOrder(order)">{{ 'DELETE' | translate }}</button>
+          <button class="pdf-btn" (click)="downloadPDF(order)">{{ 'PDF' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noOrders>
+  <p>No orders found.</p>
+</ng-template>
+
+<!-- ✅ Edit Modal -->
+<div class="modal-backdrop" *ngIf="editingOrder">
+  <div class="modal">
+    <h3>{{ 'EDIT_ORDER' | translate }}</h3>
+
+    <p><strong>{{ 'DATE_TIME' | translate }}:</strong> {{ editingOrder.formattedDate }}</p>
+    <p><strong>{{ 'SUPPLIER' | translate }}:</strong> {{ editingOrder.supplier }}</p>
+
+    <label for="notes">{{ 'NOTES' | translate }}</label>
+    <textarea id="notes" [(ngModel)]="tempNotes" rows="4"></textarea>
+
+    <div class="modal-actions">
+      <button (click)="submitEdit()">{{ 'SAVE' | translate }}</button>
+      <button (click)="closeModal()">{{ 'CANCEL' | translate }}</button>
+    </div>
+  </div>
+</div>

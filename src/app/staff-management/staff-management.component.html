@@ -1,0 +1,71 @@
+<div class="staff-container">
+  <h2>{{ 'STAFF_MANAGEMENT' | translate }}</h2>
+
+  <!-- Staff Form -->
+  <form [formGroup]="staffForm" (ngSubmit)="addStaff()" class="staff-form">
+    <div class="form-group">
+      <label for="username">{{ 'USERNAME' | translate }}</label>
+      <input id="username" formControlName="username" type="text" [placeholder]="'ENTER_USERNAME' | translate" />
+      <div *ngIf="staffForm.get('username')?.touched && staffForm.get('username')?.invalid" class="error">
+        {{ 'USERNAME_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mail">{{ 'EMAIL' | translate }}</label>
+      <input id="mail" formControlName="mail" type="email" [placeholder]="'ENTER_EMAIL' | translate" />
+      <div *ngIf="staffForm.get('mail')?.touched && staffForm.get('mail')?.invalid" class="error">
+        {{ 'EMAIL_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">{{ 'PASSWORD' | translate }}</label>
+      <input id="password" formControlName="password" type="password" [placeholder]="'ENTER_PASSWORD' | translate" />
+      <div *ngIf="staffForm.get('password')?.touched && staffForm.get('password')?.invalid" class="error">
+        {{ 'PASSWORD_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mobileNumber">{{ 'MOBILE_NUMBER' | translate }}</label>
+      <input id="mobileNumber" formControlName="mobileNumber" type="text" [placeholder]="'ENTER_MOBILE_NUMBER' | translate" />
+      <div *ngIf="staffForm.get('mobileNumber')?.touched && staffForm.get('mobileNumber')?.invalid" class="error">
+        {{ 'MOBILE_NUMBER_REQUIRED' | translate }}
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="staffForm.invalid">{{ 'ADD_STAFF' | translate }}</button>
+  </form>
+
+  <hr />
+
+  <!-- Staff List -->
+  <h3>{{ 'EXISTING_STAFF' | translate }}</h3>
+  <table class="staff-table" *ngIf="staffList.length > 0; else noStaff">
+    <thead>
+      <tr>
+        <th>{{ 'ID' | translate }}</th>
+        <th>{{ 'USERNAME' | translate }}</th>
+        <th>{{ 'EMAIL' | translate }}</th>
+        <th>{{ 'MOBILE_NUMBER' | translate }}</th>
+        <th>{{ 'ACTION' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let staff of staffList">
+        <td>{{ staff.id }}</td>
+        <td>{{ staff.username }}</td>
+        <td>{{ staff.mail }}</td>
+        <td>{{ staff.mobileNumber }}</td>
+        <td>
+          <button (click)="removeStaff(staff.username)" class="remove-btn">{{ 'REMOVE' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noStaff>
+    <p>{{ 'NO_STAFF_FOUND' | translate }}</p>
+  </ng-template>
+</div>

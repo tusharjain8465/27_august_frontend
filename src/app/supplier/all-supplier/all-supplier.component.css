@@ -1,0 +1,204 @@
+/* ---------- Container ---------- */
+.all-suppliers-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+}
+
+.all-suppliers-container h2 {
+  color: #1976d2;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Filter Dropdown ---------- */
+.filter-group {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.filter-group select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+  background: #f9fafb;
+  transition: border-color 0.3s;
+}
+
+.filter-group select:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+/* ---------- Table ---------- */
+.supplier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.supplier-table th,
+.supplier-table td {
+  border: 1px solid #e2e8f0;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.supplier-table th {
+  background-color: #1976d2;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.supplier-table tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.supplier-table tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* ---------- Input fields while editing ---------- */
+.supplier-table input[type="text"],
+.supplier-table input[type="tel"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.supplier-table input:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.3s ease;
+  color: #fff;
+}
+
+.btn-edit {
+  background: #1976d2;
+}
+
+.btn-edit:hover {
+  background: #1565c0;
+}
+
+.btn-delete {
+  background: #e53935;
+}
+
+.btn-delete:hover {
+  background: #c62828;
+}
+
+.btn-save {
+  background: #2e7d32;
+}
+
+.btn-save:hover {
+  background: #1b5e20;
+}
+
+.btn-cancel {
+  background: #9e9e9e;
+}
+
+.btn-cancel:hover {
+  background: #616161;
+}
+
+/* ---------- Mobile View ---------- */
+@media (max-width: 768px) {
+  .supplier-table,
+  .supplier-table thead,
+  .supplier-table tbody,
+  .supplier-table th,
+  .supplier-table td,
+  .supplier-table tr {
+    display: block;
+  }
+
+  .supplier-table thead {
+    display: none;
+  }
+
+  .supplier-table {
+    border: 0;
+    background: transparent;
+  }
+
+  .supplier-table tbody tr {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin: 12px 0;
+    padding: 12px 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  }
+
+  .supplier-table tbody td {
+    border: 0;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .supplier-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .supplier-table input[type="text"],
+  .supplier-table input[type="tel"] {
+    max-width: 100%;
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    margin-top: 4px;
+  }
+
+  .actions {
+    gap: 6px;
+    margin-top: 8px;
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 48%;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
